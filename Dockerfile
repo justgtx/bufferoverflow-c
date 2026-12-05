@@ -1,16 +1,23 @@
-FROM gcc:latest
+
 FROM kalilinux/kali-rolling
-WORKDIR /bufferoverflow
-COPY . .
-RUN gcc -o challenge challenge.c
-RUN apt-get update && apt-get install -y --no-install-recommends \
+
+WORKDIR /H@cker$
+
+RUN apt-get update && apt-get install -y \
     build-essential \
     libc6-dev \
-    wireshark\
-    \gdb\
-    \helix\
+    gdb \
+    wireshark \
+    tshark \
+    tcpdump\
     && rm -rf /var/lib/apt/lists/*
-RUN chmod 711 secret.h
+COPY . .
+RUN chown -R ghost:ghost /H@cker$
 USER ghost
-RUN useradd -m ghost
-CMD ["./challenge"]
+RUN gcc -o challenge challenge_1/challenge.c
+
+RUN chmod 755 hidden_secrets.h
+RUN chmod 755 challenge_1/secret.h
+USER ghost
+
+

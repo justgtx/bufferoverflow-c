@@ -4,8 +4,7 @@
 int compare_key(char *key, int input){
     if (strcmp(full_key[0], key) == 0) {
         
-        printf("%s\n", "Key is correct you won!!!!!!!!!!!\n Congrats
-            on beating the challenge ;)");
+        printf("%s\n", "Key is correct you won!!!!!!!!!!!\n Congratulation on beating the challenge");
         return 0;
     } else {
         printf("%s\n", "Key is incorrect");
